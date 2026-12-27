@@ -1,3 +1,4 @@
+#include "ascii_art.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -217,6 +218,21 @@ static void draw_shape(int item_idx, float A, float B, int topping) {
             float rad = 1.4f + (topping % 3) * 0.25f + 0.3f * sinf(B * (1 + topping % 3) + p);
             float py = sinf(ang * (1.0f + (topping % 5) * 0.3f) + p) * (0.9f + (topping % 2) * 0.4f);
             plot_3d(rad * cosf(ang), py, rad * sinf(ang), A * 0.5f, B * 0.5f, (p % 2 == 0) ? c1 : c2);
+        }
+    }
+}
+
+static void draw_ascii_3d(const char *art, float A, float B) {
+    int r = 0, c = 0;
+    for (const char *p = art; *p; p++) {
+        if (*p == '\n') { r++; c = 0; }
+        else {
+            if (*p != ' ') {
+                float x = (c - 7.0f) * 0.16f;
+                float y = (r - 4.0f) * 0.24f;
+                plot_3d(x, y, 0.0f, A, B, *p);
+            }
+            c++;
         }
     }
 }
