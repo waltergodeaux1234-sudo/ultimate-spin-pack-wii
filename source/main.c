@@ -163,12 +163,46 @@ static void draw_shape(int item_idx, float A, float B, int topping) {
                 plot_3d(-s, u, v, A, B, ':');
             }
         }
-    } else {
-        // Spiral / Ring / Hourglass
+    } else if (shape == 6) {
+        // Spiral Helix
         for (float t = 0; t < 18.85f; t += 0.12f) {
             float y = (t / 18.85f) * 2.4f - 1.2f;
-            float r = (shape == 8) ? (fabsf(y) * 0.9f + 0.25f) : (0.9f * scale);
+            float r = 0.9f * scale;
             plot_3d(r * cosf(t), y, r * sinf(t), A, B, shades[(int)t % 12]);
+        }
+    } else if (shape == 7) {
+        // Double Ring (Gyro)
+        for (float t = 0; t < 6.283f; t += 0.1f) {
+            float r = 1.0f * scale;
+            plot_3d(r * cosf(t), r * sinf(t), 0.0f, A, B, '@');
+            plot_3d(0.0f, r * cosf(t), r * sinf(t), A, B, '#');
+        }
+    } else if (shape == 8) {
+        // Hourglass
+        for (float y = -1.2f; y <= 1.2f; y += 0.18f) {
+            float r = fabsf(y) * 0.9f + 0.2f;
+            for (float t = 0; t < 6.283f; t += 0.35f) {
+                plot_3d(r * cosf(t), y, r * sinf(t), A, B, shades[(int)(fabsf(y) * 8) % 12]);
+            }
+        }
+    } else if (shape == 4 || shape == 12) {
+        // Pyramid / Diamond
+        for (float y = -1.0f; y <= 1.0f; y += 0.18f) {
+            float r = (1.0f - fabsf(y)) * 1.1f * scale;
+            for (float u = -r; u <= r; u += 0.22f) {
+                plot_3d(u, y,  r, A, B, '#');
+                plot_3d(u, y, -r, A, B, '=');
+                plot_3d( r, y, u, A, B, '@');
+                plot_3d(-r, y, u, A, B, '*');
+            }
+        }
+    } else {
+        // 3D Wave Grid
+        for (float x = -1.0f; x <= 1.0f; x += 0.22f) {
+            for (float z = -1.0f; z <= 1.0f; z += 0.22f) {
+                float y = 0.4f * sinf(x * 3.0f + A) * cosf(z * 3.0f + B);
+                plot_3d(x * scale, y, z * scale, A, B, shades[(int)((y + 0.5f) * 10) % 12]);
+            }
         }
     }
 
