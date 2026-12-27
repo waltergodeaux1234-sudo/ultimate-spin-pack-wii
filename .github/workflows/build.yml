@@ -22,18 +22,18 @@ jobs:
       - name: Package Homebrew Channel ZIP
         run: |
           apt-get update && apt-get install -y zip
-          cp reel-rhythm-deluxe.dol apps/reel-rhythm-deluxe/boot.dol
-          cp music.ogg apps/reel-rhythm-deluxe/music.ogg
-          zip -r reel-rhythm-deluxe-hbc.zip apps/
+          cp ultimate-spin-pack-wii.dol apps/ultimate-spin-pack-wii/boot.dol
+          cp music.ogg apps/ultimate-spin-pack-wii/music.ogg
+          zip -r ultimate-spin-pack-wii-hbc.zip apps/
       - name: Upload DOL
         uses: actions/upload-artifact@v4
         with:
-          name: reel-rhythm-deluxe-hbc
-          path: reel-rhythm-deluxe-hbc.zip
+          name: ultimate-spin-pack-wii-hbc
+          path: ultimate-spin-pack-wii-hbc.zip
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            reel-rhythm-deluxe.dol
-            reel-rhythm-deluxe-hbc.zip
+            ultimate-spin-pack-wii.dol
+            ultimate-spin-pack-wii-hbc.zip
