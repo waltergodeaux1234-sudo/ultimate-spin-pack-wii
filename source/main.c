@@ -5,8 +5,8 @@
 #include <gccore.h>
 #include <wiiuse/wpad.h>
 
-#define SCREEN_W 80
-#define SCREEN_H 24
+#define SCREEN_W 74
+#define SCREEN_H 21
 #define NUM_CATEGORIES 20
 #define ITEMS_PER_CAT 50
 #define TOTAL_ITEMS (NUM_CATEGORIES * ITEMS_PER_CAT)
@@ -203,6 +203,7 @@ int main(int argc, char **argv) {
     float A = 0.2f, B = 0.0f;
     float dir = 1.0f;
 
+    printf("\x1b[2J");
     while (1) {
         WPAD_ScanPads();
         u32 down = WPAD_ButtonsDown(0);
@@ -220,8 +221,8 @@ int main(int argc, char **argv) {
         if (down & WPAD_BUTTON_B)     dir = -dir;
 
         float speed = (held & WPAD_BUTTON_A) ? 2.8f : 1.0f;
-        A += 0.03f * speed * dir;
-        B += 0.05f * speed * dir;
+        A += 0.015f * speed * dir;
+        B += 0.025f * speed * dir;
 
         memset(frame_buf, ' ', sizeof(frame_buf));
         for (int i = 0; i < SCREEN_W * SCREEN_H; i++) z_buf[i] = -1000.0f;
@@ -241,10 +242,10 @@ int main(int argc, char **argv) {
         int cat = item / ITEMS_PER_CAT;
         const char *obj_name = (item == 111) ? "Slurpee (3D ASCII)" : base_names[item % 10];
         printf("\x1b[44;37;1m");
-        printf(" Ultimate Spin Pack v1.0                              (Press HOME to quit.) \n");
-        printf(" Category %2d/20: %-10s | Item #%4d: %-20s             \n", cat + 1, categories[cat], item + 1, obj_name);
-        printf(" Color: %-21s | Mod: %-28s  \n", color_names[color], topping_names[topping]);
-        printf(" +/- Item | D-Pad L/R Cat | U/D Color | 1/2 Mod | Hold A Turbo | B Flip    \x1b[0m");
+        printf(" Ultimate Spin Pack v1.0                                        \n");
+        printf(" Cat %2d/20: %-10s | #%4d: %-18s              \n", cat + 1, categories[cat], item + 1, obj_name);
+        printf(" Color: %-21s | Mod: %-22s \n", color_names[color], topping_names[topping]);
+        printf(" +/- Item | L/R Cat | U/D Color | 1/2 Mod | A Turbo | B Flip   \x1b[0m");
 
         VIDEO_WaitVSync();
     }
