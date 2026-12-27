@@ -174,11 +174,15 @@ static void draw_shape(int item_idx, float A, float B, int topping) {
 
     // Sparkles / topping particles when a topping mod is active
     if (topping > 0) {
-        for (int p = 0; p < 10; p++) {
-            float ang = A * 1.5f + p * 0.628f;
-            float rad = 1.6f + 0.25f * sinf(B + p);
-            float py = sinf(ang * 1.3f + p) * 1.1f;
-            plot_3d(rad * cosf(ang), py, rad * sinf(ang), A * 0.5f, B * 0.5f, (p % 2 == 0) ? '*' : '.');
+        int count = 8 + (topping % 12);
+        const char *fx_chars = "*+o.~#@x^%";
+        char c1 = fx_chars[topping % 10];
+        char c2 = fx_chars[(topping + 3) % 10];
+        for (int p = 0; p < count; p++) {
+            float ang = A * (1.0f + (topping % 4) * 0.4f) + p * (6.283f / count);
+            float rad = 1.4f + (topping % 3) * 0.25f + 0.3f * sinf(B * (1 + topping % 3) + p);
+            float py = sinf(ang * (1.0f + (topping % 5) * 0.3f) + p) * (0.9f + (topping % 2) * 0.4f);
+            plot_3d(rad * cosf(ang), py, rad * sinf(ang), A * 0.5f, B * 0.5f, (p % 2 == 0) ? c1 : c2);
         }
     }
 }
@@ -210,10 +214,10 @@ int main(int argc, char **argv) {
         u32 held = WPAD_ButtonsHeld(0);
 
         if (down & WPAD_BUTTON_HOME) break;
-        if (down & WPAD_BUTTON_PLUS)  item = (item + 1) % TOTAL_ITEMS;
-        if (down & WPAD_BUTTON_MINUS) item = (item - 1 + TOTAL_ITEMS) % TOTAL_ITEMS;
-        if (down & WPAD_BUTTON_RIGHT) item = (item + ITEMS_PER_CAT) % TOTAL_ITEMS;
-        if (down & WPAD_BUTTON_LEFT)  item = (item - ITEMS_PER_CAT + TOTAL_ITEMS) % TOTAL_ITEMS;
+        if (down & WPAD_BUTTON_PLUS)  { item = (item + 1) % TOTAL_ITEMS; topping = 0; }
+        if (down & WPAD_BUTTON_MINUS) { item = (item - 1 + TOTAL_ITEMS) % TOTAL_ITEMS; topping = 0; }
+        if (down & WPAD_BUTTON_RIGHT) { item = (item + ITEMS_PER_CAT) % TOTAL_ITEMS; topping = 0; }
+        if (down & WPAD_BUTTON_LEFT)  { item = (item - ITEMS_PER_CAT + TOTAL_ITEMS) % TOTAL_ITEMS; topping = 0; }
         if (down & WPAD_BUTTON_UP)    color = (color + 1) % NUM_COLORS;
         if (down & WPAD_BUTTON_DOWN)  color = (color - 1 + NUM_COLORS) % NUM_COLORS;
         if (down & WPAD_BUTTON_1)     topping = (topping + 1) % NUM_TOPPINGS;
